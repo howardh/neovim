@@ -55,7 +55,6 @@ vim.opt.splitright = true     -- Open new vertical splits to the right of curren
 vim.opt.breakindent = true
 vim.opt.showbreak = ">> "
 
-
 -- Validation
 -- This happens after the general settings
 if vim.keymap == nil then
@@ -63,7 +62,6 @@ if vim.keymap == nil then
   vim.notify("`vim.keymap` is nil. Requires Neovim>0.7. Currently on version " .. vim_version_str .. ".", vim.log.levels.ERROR)
   return
 end
-
 
 -- https://neovim.io/doc/user/lua-guide.html#lua-guide-mappings-set
 
