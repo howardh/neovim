@@ -54,6 +54,9 @@ vim.opt.splitright = true     -- Open new vertical splits to the right of curren
 
 vim.opt.breakindent = true
 vim.opt.showbreak = ">> "
+--vim.opt.number = true
+--vim.opt.relativenumber = true
+vim.opt.signcolumn = "no" -- Don't mark coc errors in the gutter. Prevents the UI from jumping when errors appear.
 
 -- Validation
 -- This happens after the general settings
@@ -79,6 +82,11 @@ require("catppuccin").setup {
     }
 }
 vim.cmd.colorscheme "catppuccin-mocha"
+
+-- Treesitter
+require('nvim-treesitter').setup({
+  install_dir = vim.fn.stdpath('data') .. '/site',
+})
 
 
 -- CoC Settings

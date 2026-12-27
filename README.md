@@ -26,6 +26,11 @@ Setup Copilot
 :Copilot setup
 ```
 
+Treesitter requires tree-sitter-cli to be installed separately. This can be done with `cargo` or `npm`, amongst others.
+```
+cargo install --locked tree-sitter-cli
+```
+
 # Troubleshooting
 
 ## E492: Not an editor command: ^M
