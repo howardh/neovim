@@ -104,6 +104,9 @@ vim.cmd("hi Pmenu ctermbg=235 ctermfg=white")
 -- Make <CR> to accept selected completion item or notify coc.nvim to format
 -- <C-g>u breaks current undo, please make your own choice
 vim.keymap.set("i", "<cr>", [[coc#pum#visible() ? coc#pum#confirm() : "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"]], {silent = true, noremap = true, expr = true, replace_keycodes = false})
+-- Automated fixes for whatever is wrong under the cursor
+vim.keymap.set('n', '<leader>as', '<Plug>(coc-codeaction-cursor)', {silent = true})
+vim.keymap.set('n', '<C-.>', '<Plug>(coc-codeaction-cursor)', {silent = true}) -- VSCode and Zed use ctrl+. for this purpose
 
 -- Go to definition with `gd`
 vim.keymap.set("n", "<leader>gdd", "<Plug>(coc-definition)", { silent = true })

@@ -9,10 +9,13 @@
   * Ensure that `:echo has("python3")` returns `1`
 * Install plugins by opening neovim and running :PlugInstall
 
-isc config:
-* Add `set -sg escape-time 0` to `.tmux.conf`
-* Install coc extensions
-  * `:CocInstall coc-pyright` for python
+COC extensions
+* `:CocInstall coc-pyright` for python
+* `:CocInstall coc-rust-analyzer` for rust
+* `:CocInstall coc-tsserver` for typescript
+* `:CocInstall coc-html`
+* `:CocInstall coc-css`
+* `:CocInstall coc-json`
 
 Install new plugins, update, and clear removed plugins
 ```
@@ -29,6 +32,40 @@ Setup Copilot
 Treesitter requires tree-sitter-cli to be installed separately. This can be done with `cargo` or `npm`, amongst others.
 ```
 cargo install --locked tree-sitter-cli
+```
+
+# Misc Configs
+
+## tmux
+
+Configure through `~/.tmux.conf`.
+The configuration can be reloaded with `tmux source-file ~/.tmux.conf`.
+
+### Fixing delayed switch between insert and normal mode
+
+`set -sg escape-time 0`
+
+### Allowing shortcuts like `ctrl+.`
+This requires tmux v3.5 or newer.
+```
+set -s extended-keys on
+set -s extended-keys-format csi-u
+```
+
+## Windows Terminal
+
+### Allowing shortcuts like `ctrl+.`
+Add the following to `settings.json` (Can be opened with `ctrl+shift+,`).
+```json
+"actions": [
+    {
+        "command": { "action": "sendInput", "input": "\u001b[46;5u" },
+        "id": "User.sendCtrlPeriod"
+    }
+],
+"keybindings": [
+    { "id": "User.sendCtrlPeriod", "keys": "ctrl+." }
+]
 ```
 
 # Troubleshooting
